@@ -1,0 +1,27 @@
+/* DifferentEarn guide posts */
+.post{padding:34px 0 50px;max-width:780px}
+.post h1{margin:.35em 0 .3em}
+.post h2{margin:1.6em 0 .45em;font-size:clamp(1.25rem,4vw,1.6rem)}
+.post p,.post li{font-size:1.04rem}
+.post ul{padding-left:1.2em;margin:.5em 0 1em}.post li{margin:.35em 0}
+.post .meta{color:var(--mu);font-size:.88rem;margin:.2em 0 1.2em}
+.post figure{margin:22px 0}
+.post .hero img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(80,60,160,.18)}
+.post .flow{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px 10px;overflow-x:auto}
+.post .flow svg{width:100%;min-width:520px;height:auto;display:block}
+.post figcaption{text-align:center;color:var(--mu);font-size:.85rem;margin-top:4px}
+.kp{background:linear-gradient(135deg,#f3edff,#eaf3ff);border:1px solid var(--line);border-left:5px solid var(--p);border-radius:16px;padding:14px 18px;margin:20px 0}
+.kp b{font:700 1rem var(--fd);color:var(--p2)}.kp ul{margin:.4em 0 0}
+.rel{margin-top:38px}.relg{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.relg{grid-template-columns:repeat(3,1fr)}}
+.pc{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(80,60,160,.08);transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(80,60,160,.18)}
+.pc img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.pc .tag{margin:12px 0 0 16px}.pc h3{margin:.4em 16px 16px;font:700 1.02rem/1.3 var(--fd)}
+.pc p{margin:-8px 16px 16px;color:var(--mu);font-size:.9rem}
+.catgrid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.catgrid{grid-template-columns:repeat(2,1fr)}}@media(min-width:960px){.catgrid{grid-template-columns:repeat(3,1fr)}}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.fil button{font:700 .9rem var(--f);padding:.5em 1.1em;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.fil button.on{background:linear-gradient(135deg,#8b5cf6,#6d4fd8);color:#fff;border-color:transparent}
+.cat h2{margin:30px 0 14px}
