@@ -260,8 +260,16 @@ article img{border-radius:18px}
 .tcells b{display:block;font:700 1rem var(--mono);margin-top:3px;word-break:break-word}
 .tnote{font-size:.8rem;opacity:.9;margin:14px 0 0;min-height:1.2em}
 .tdis{font-size:.8rem;color:var(--mu);margin-top:18px;text-align:center}
+.rx{margin-top:16px;padding:20px}.rx:empty{display:none}.rx h3{margin:0 0 8px;font:700 1.15rem var(--fd)}.rx h3+h3,.rx .tbl+h3{margin-top:22px}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}.rt{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+.rt th,.rt td{text-align:right;padding:.6em .55em;border-bottom:1px solid var(--line);white-space:nowrap}.rt th:first-child,.rt td:first-child{text-align:left}
+.rt th{color:var(--mu);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}.rt td b{font-family:var(--mono)}
+.rs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}@media(min-width:700px){.rs{grid-template-columns:repeat(4,1fr)}}
+.rs>div{background:#f6f2ff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.rs small{display:block;color:var(--mu);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.rs b{font:700 .98rem var(--mono);word-break:break-word}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid #f59e0b;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:.92rem}
+.rx ul{padding-left:1.2em;margin:.4em 0}.rx li{margin:.3em 0}
 </style></head><body><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><header><div class="w bar"><a class="logo" href="/"><img class="lgi" src="https://blogger.googleusercontent.com/img/a/AVvXsEhYd9vJWbngJQmKbNU_I1yEIIZkwnDLSN5fqtzRbJqVpGShur_X8ApTozTP95oK4ff8LM2yj-jCVDBbtXhhOOPMKmObUCZBQuyNakOTVefkSkS0Vjhwpzl6p9kPe-0SZoJregShGuHIoXRFPQz4OaCEvko1BQnE5J_iL0DWRalza0xF94kd4NWrz_Xz=s150" width="34" height="34" alt="Different Earn logo" onerror="this.outerHTML='<span class=mark></span>'"><span data-name>DifferentEarn</span></a><nav aria-label="Main"><a href="/">Home</a><a href="/markets">Markets</a><a href="/heatmap">Heatmap</a><a href="/news">News</a><a href="/academy">Academy</a><a href="/tools" class="on">Tools</a></nav><a class="btn p hb" href="/markets">Live markets</a><button class="mb" aria-label="Menu" aria-expanded="false">☰</button></div><div class="drawer w"><a href="/">Home</a><a href="/markets">Markets</a><a href="/heatmap">Heatmap</a><a href="/news">News</a><a href="/academy">Academy</a><a href="/tools" class="on">Tools</a></div></header>
-<main><section class="hero sub"><div class="w"><p class="eyb">Free · No login · Instant results</p><h1 class="tl" id="tt" aria-label="Pick your trading tool">Pick your trading tool</h1><p class="lead">Six calculators built for crypto traders. Tap a tool, type your numbers, and watch the result move. Results are estimates only.</p><span class="hint">👆 Tap the big title to change its colours</span></div></section>
+<main><section class="hero sub"><div class="w"><p class="eyb">Free · No login · Instant results</p><h1 class="tl" id="tt" aria-label="Pick your trading tool">Pick your trading tool</h1><p class="lead">Seven calculators built for crypto traders. Tap a tool, type your numbers, and watch the result move. Results are estimates only.</p><span class="hint">👆 Tap the big title to change its colours</span></div></section>
 <section style="padding-top:18px"><div class="w"><div class="tgrid" id="tgrid" role="tablist" aria-label="Tools"></div><div id="tpanel"></div><p class="tdis">Estimates only. Not financial advice. Crypto is volatile and high-risk.</p></div></section></main>
 <footer><div class="w"><b data-name>DifferentEarn</b><p class="note" id="fabout" style="max-width:560px"></p><div class="fl"><a href="/">Home</a><a href="/markets">Markets</a><a href="/heatmap">Heatmap</a><a href="/news">News</a><a href="/academy">Academy</a><a href="/tools">Tools</a></div><div class="fl" id="flinks"></div><p class="dis">Disclaimer: Nothing on this site is financial advice. Crypto assets are volatile and high-risk. Always do your own research.</p></div></footer>
 <script>/* ===== SITE SETTINGS: yahan se naam, links, news badlein (sirf yeh ek file) ===== */
@@ -383,12 +391,12 @@ function fastTick(){raf=0;Object.keys(dirty).forEach(function(b){var c=D[b],d=di
  $$('[data-pc="'+b+'"]').forEach(function(e){e.textContent=fmt(c.p,e.dataset.c);e._f=!e._f;e.className=(d>0?'pu '+(e._f?'fu':'fu2'):'pd '+(e._f?'fd':'fd2'))});
  $$('[data-ph="'+b+'"]').forEach(function(e){e.textContent=(c.ch>=0?'+':'')+c.ch.toFixed(2)+'%';e.className=c.ch>=0?'up':'dn'})});dirty={}}
 function openTrades(){try{if(ws2)ws2.close()}catch(e){}
- var t=top(24).map(function(c){return c.b.toLowerCase()+'usdt@trade'});if(!t.length)return;
+ var t=top(12).map(function(c){return c.b.toLowerCase()+'usdt@trade'});if(!t.length)return;
  try{ws2=new WebSocket('wss://stream.binance.com:9443/stream?streams='+t.join('/'))}catch(e){return}
  ws2.onmessage=function(m){try{var x=JSON.parse(m.data).data,b=x.s.slice(0,-4),c=D[b],p=+x.p;if(!c||!(p>0)||p===c.p)return;var d=p>c.p?1:-1;c.p=p;c.ch=(p-c.o)/c.o*100;c.dir=d;c.sd=d;c.tt=Date.now();if(p>c.h)c.h=p;if(c.l&&p<c.l)c.l=p;dirty[b]=d;if(!raf)raf=requestAnimationFrame(fastTick)}catch(e){}};
  ws2.onclose=function(){if(wsOk&&!document.hidden)setTimeout(openTrades,4000)}}
 function openWS(){try{ws=new WebSocket('wss://stream.binance.com:9443/ws/!miniTicker@arr')}catch(e){return}
- var last=0;ws.onmessage=function(m){var n=Date.now();if(n-last<900)return;last=n;try{var rows=JSON.parse(m.data).map(function(t){if(!/USDT$/.test(t.s))return;var o=D[t.s.slice(0,-4)];return row(t.s.slice(0,-4),t.c,t.o,t.q,o?o.h:t.h,o?o.l:t.l)}).filter(Boolean);if(rows.length>8){var m2={};rows.forEach(function(r){m2[r.b]=r;var o=D[r.b];if(o&&o.tt&&n-o.tt<3000){r.p=o.p;r.tt=o.tt}});Object.keys(D).forEach(function(k){if(!m2[k])rows.push(D[k])});var first=!wsOk;wsOk=1;wsAt=n;wsFail=0;dot('on');feed(rows);if(first)openTrades()}}catch(e){}};
+ var last=0;ws.onmessage=function(m){var n=Date.now();if(n-last<1500)return;last=n;try{var rows=JSON.parse(m.data).map(function(t){if(!/USDT$/.test(t.s))return;var o=D[t.s.slice(0,-4)];return row(t.s.slice(0,-4),t.c,t.o,t.q,o?o.h:t.h,o?o.l:t.l)}).filter(Boolean);if(rows.length>8){var m2={};rows.forEach(function(r){m2[r.b]=r;var o=D[r.b];if(o&&o.tt&&n-o.tt<3000){r.p=o.p;r.tt=o.tt}});Object.keys(D).forEach(function(k){if(!m2[k])rows.push(D[k])});var first=!wsOk;wsOk=1;wsAt=n;wsFail=0;dot('on');feed(rows);if(first)openTrades()}}catch(e){}};
  ws.onclose=ws.onerror=function(){wsOk=0;if(!wsT&&!document.hidden&&++wsFail<6){wsT=setTimeout(function(){wsT=0;openWS()},5000)}}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&hasData){clearTimeout(tm);poll()}});
 
@@ -524,11 +532,12 @@ var lh=$('#live');if(lh){var NI=[],nf='all',nfe=$('#nf');
   nfe.onclick=function(e){var b=e.target.closest('button');if(!b)return;nf=b.dataset.f;$$('button',nfe).forEach(function(x){x.classList.toggle('on',x===b)});rn()}}
  ld();setInterval(ld,300000)}
 function boot(){var needData=$('#tick')||$('#mk')||$('#hm')||$('#hot')||$('#watch')||$('#tm')||$('#ring')||$('#ch')||$('#ig')||$('[data-s]')||$('#lpc');
-if(needData){
+var go=function(){
  $$('.live').forEach(function(e){e.className='live';e.insertAdjacentHTML('beforeend',' Updating…')});
  var c=ls('de_cache');
  if(c&&c.r&&c.r.length>8&&Date.now()-c.t<864e5){feed(c.r.map(function(r){return{b:r[0],p:r[1],o:r[2],q:r[3],h:r[4],l:r[5]}}),true);cacheShown=true}
- start()}}
+ start()};
+if(needData)go();else if($('#tgrid')){window.DE.lazy=function(){if(!window.DE.on){window.DE.on=1;go()}}}}
 boot();
 })();
 </script><script>/* Tools page: tiles, colour changes, animated results */
@@ -572,8 +581,44 @@ var T=[
  run:function(v,x){var a=v[0],r=v[1]||x.rate;if(!a)return{hint:'Enter an amount.'};if(!r)return{hint:'Live rate not loaded yet. Enter your own rate.'};
   var toP=x.dir!=='pkr';var o=toP?a*r:a/r;return{n:o,fmt:function(z){return(toP?'Rs ':'$')+fm(z,toP?0:2)},s:0,sub:toP?'$'+fm(a)+' to rupees':'Rs '+fm(a,0)+' to dollars',
   cells:[['Rate used','Rs '+fm(r,2)],['1 PKR','$'+fm(1/r,5)]],note:v[1]?'Using your own rate.':'Live rate, approximate. Banks and exchanges differ.'}}}
+,
+{id:'rec',ic:'🛟',n:'Loss recovery',d:'Loss, break-even and how much to add',c:['#e11d48','#f97316','#f59e0b'],coin:true,
+ f:[['rb','Buy price ($)'],['ri','Amount invested (USDT)'],['rc','Current price ($, optional if coin typed)'],['rt','Price you hope it reaches ($, optional)'],['ra','Extra USDT you could add (optional)']],ex:[0.02,100,0.00021,0.001,50],
+ run:function(v,x){var b=v[0],ia=v[1],live=x.coin&&DEx.D&&DEx.D()[x.coin],cp=v[2]||(live?live.p:0),tp=v[3],ad=v[4];
+  if(!b||!ia||!cp)return{hint:'Enter your buy price, the amount you invested (USDT) and the current price. Or type a coin symbol to use its live price.'};
+  var c0=ia/b,val=c0*cp,pl=val-ia,pct=pl/ia*100,need=(b/cp-1)*100,mult=b/cp,loss=pl<0;
+  var cells=[['Coins you hold',fq(c0)],['Worth now',pf(val)],['Invested',pf(ia)],['Current price',pf(cp)+(v[2]?'':' (live)')],['Your buy price',pf(b)],[loss?'Rise needed to break even':'Above your buy price',loss?'+'+fp(need)+' ('+mult.toFixed(mult>=10?0:2)+'x)':'+'+fp(-need)]];
+  if(ad>0){var nc=c0+ad/cp,ti=ia+ad,avg=ti/nc,nv=nc*cp;cells.push(['New average price',pf(avg)],['Rise needed after adding',avg>cp?'+'+fp((avg/cp-1)*100):'Already above average'],['Total invested',pf(ti)],['Loss after adding',(nv-ti<0?'-':'+')+pf(Math.abs(nv-ti))])}
+  if(tp>0&&tp>cp&&loss){var X=Math.max(0,(ia-c0*tp)/(tp/cp-1));cells.push(['Add at '+pf(cp)+' to break even at '+pf(tp),X>0?pf(X)+' USDT':'Nothing needed'],['Total you would have invested',pf(ia+X)])}
+  var note=!loss?'You are in profit at this price.':mult>=10?'Getting back needs about '+mult.toFixed(0)+'x. Very few coins do that after such a fall, so be realistic before adding money.':need>100?'A rise of '+fp(need)+' is needed. That is hard, and it is not guaranteed.':'Needs a rise of '+fp(need)+' from here. Not guaranteed.';
+  var tbl='';if(loss){var cand=[[2,'2x from now'],[5,'5x from now'],[10,'10x from now'],[50,'50x from now']].map(function(a){return{t:cp*a[0],l:a[1]}});cand.push({t:b,l:'Back to your buy price'});
+   cand=cand.filter(function(c){return c.t>cp&&c.t<=b*1.0001}).sort(function(a,b2){return a.t-b2.t});
+   tbl=cand.map(function(c){var X=Math.max(0,(ia-c0*c.t)/(c.t/cp-1));return'<tr><td>'+c.l+'</td><td>'+pf(c.t)+'</td><td>+'+fp((c.t/cp-1)*100)+'</td><td><b>'+(X>0?pf(X):'$0')+'</b></td><td>'+pf(ia+X)+'</td></tr>'}).join('')}
+  return{n:pl,fmt:function(z){return(z<0?'-':z>0?'+':'')+pf(Math.abs(z))},s:pl>0?1:pl<0?-1:0,sub:(pl>=0?'Profit ':'Loss ')+Math.abs(pct).toFixed(2)+'%',m:Math.max(-100,Math.min(100,pct)),cells:cells,note:note,tbl:tbl,cp:cp,b:b}}}
 ];
-var cur=null,prevN=0,state=0,raf=0,rate=0,dir='usd';
+var cur=null,prevN=0,state=0,raf=0,rate=0,dir='usd',lastR=null,KL={},lastTick=0;
+function pf(p){var a=Math.abs(p);return'$'+fm(p,a>=1?2:a>=.01?4:a>=1e-4?6:8)}
+function fq(q){return q>=1?q.toLocaleString(undefined,{maximumFractionDigits:2}):q.toPrecision(4)}
+function fp(p){return p.toLocaleString(undefined,{maximumFractionDigits:p>=100?0:1})+'%'}
+function curCoin(){return((($('#fc')||{}).value)||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/USDT$/,'')}
+function fillList(){var dl=$('#coinlist'),D=DEx.D?DEx.D():{};if(dl)dl.innerHTML=Object.keys(D).sort().map(function(k){return'<option value="'+k+'">'}).join('')}
+function renderRx(){var rx=$('#trs');if(!rx)return;var h='',r=lastR,coin=curCoin();
+ if(r&&r.tbl){h+='<h3>How much more would you need to add?</h3><div class="warn"><b>Be careful:</b> adding money lowers your average price, but it also puts more money at risk. If the coin keeps falling or has no real users, a bigger bag only makes a bigger loss.</div><p class="note" style="margin:0 0 8px">If you buy more at the current price and the price later reaches the target, this is the extra USDT needed to just get back to zero (before fees).</p><div class="tbl"><table class="rt"><thead><tr><th>Target</th><th>Price</th><th>Rise from now</th><th>Extra USDT needed</th><th>Total invested</th></tr></thead><tbody>'+r.tbl+'</tbody></table></div>'}
+ h+='<h3>Research'+(coin?': '+coin:'')+'</h3>';var D=DEx.D?DEx.D():{},c=coin&&D[coin];
+ if(!coin)h+='<p class="note">Type a coin symbol above (for example SOL) to see live data and price history. For coins outside the live list, check CoinGecko or CoinMarketCap.</p>';
+ else if(!c)h+='<p class="note">'+coin+' is not in the live top-100 list, so there is no live data here. Check CoinGecko or CoinMarketCap and enter the price by hand.</p>';
+ else{var k=KL[coin];if(k===undefined){KL[coin]=null;DEx.any(['https://data-api.binance.vision','https://api.binance.com'].map(function(hh){return DEx.J(hh+'/api/v3/klines?symbol='+coin+'USDT&interval=1d&limit=365',9000).then(function(a){if(!a.length)throw 0;return a})})).then(function(a){KL[coin]={c:a.map(function(z){return+z[4]}),h:a.map(function(z){return+z[2]}),l:a.map(function(z){return+z[3]})};renderRx()}).catch(function(){KL[coin]=0;renderRx()})}
+  var sig=[];h+='<div class="rs"><div><small>Live price</small><b>'+pf(c.p)+'</b></div><div><small>24h change</small><b class="'+(c.ch>=0?'up':'dn')+'">'+(c.ch>=0?'+':'')+c.ch.toFixed(2)+'%</b></div><div><small>24h high / low</small><b>'+(c.h?pf(c.h)+' / '+pf(c.l):'n/a')+'</b></div><div><small>24h volume</small><b>$'+(c.q>=1e9?(c.q/1e9).toFixed(2)+'B':c.q>=1e6?(c.q/1e6).toFixed(1)+'M':Math.round(c.q).toLocaleString())+'</b></div></div>';
+  if(c.q<1e6)sig.push('Low 24h volume (under $1M). Selling a larger amount may be hard.');
+  if(k){var cl=k.c,n=cl.length,hi=Math.max.apply(null,k.h),lo=Math.min.apply(null,k.l),ch=function(d){return n>d?(c.p/cl[n-1-d]-1)*100:null},a30=cl.slice(-30).reduce(function(x,y){return x+y},0)/Math.min(30,n);
+   var cs=function(v){return v==null?'n/a':'<span class="'+(v>=0?'up':'dn')+'">'+(v>=0?'+':'')+v.toFixed(1)+'%</span>'};
+   h+='<div class="rs"><div><small>7 days</small><b>'+cs(ch(7))+'</b></div><div><small>30 days</small><b>'+cs(ch(30))+'</b></div><div><small>90 days</small><b>'+cs(ch(90))+'</b></div><div><small>From 1-year high</small><b>'+cs((c.p/hi-1)*100)+'</b></div></div><div class="rs"><div><small>1-year high</small><b>'+pf(hi)+'</b></div><div><small>1-year low</small><b>'+pf(lo)+'</b></div><div><small>30-day average</small><b>'+pf(a30)+'</b></div><div><small>Price vs 30-day avg</small><b>'+(c.p>=a30?'Above':'Below')+'</b></div></div>';
+   if((c.p/hi-1)*100<-80)sig.push('Price is more than 80% below its 1-year high.');
+   sig.push('Price is '+(c.p>=a30?'above':'below')+' its 30-day average.')}
+  else if(k===0)h+='<p class="note">Price history could not be loaded right now.</p>';else h+='<p class="note">Loading price history…</p>';
+  if(sig.length)h+='<ul>'+sig.map(function(z){return'<li>'+z+'</li>'}).join('')+'</ul>'}
+ h+='<div class="warn"><b>Reality check:</b> nobody can say for sure whether a price will go up. This data only shows what already happened. Use it with the checklist below, and never add money you cannot afford to lose.</div><b>Checklist before adding money</b><ul class="ck"><li>Is the project still active (website, GitHub, recent news)?</li><li>Is there real trading volume on several exchanges?</li><li>Why did the price fall: the whole market, or a problem with the project (hack, rug pull, team gone)?</li><li>Who holds most of the supply, and are big token unlocks coming?</li><li>Is the coin at risk of being delisted from major exchanges?</li><li>Can you afford to lose the extra money?</li></ul>';
+ rx.innerHTML=h}
 var tg=$('#tgrid'),pn=$('#tpanel'),ttl=$('#tt');
 
 /* title split into animated letters */
@@ -594,28 +639,30 @@ if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){tg
 function pick(id,scroll){var t=T.filter(function(x){return x.id===id})[0]||T[0];cur=t;prevN=0;state=0;
  $$('.tile',tg).forEach(function(b){b.classList.toggle('on',b.dataset.t===t.id)});
  var R=document.documentElement.style;R.setProperty('--a1',t.c[0]);R.setProperty('--a2',t.c[1]);R.setProperty('--a3',t.c[2]);
- if(ttl){ttl.style.setProperty('--hue',{pl:265,size:160,avg:30,rr:320,pc:215,fx:190}[t.id]||265);ttl.classList.remove('wave');void ttl.offsetWidth;ttl.classList.add('wave')}
+ if(ttl){ttl.style.setProperty('--hue',{pl:265,size:160,avg:30,rr:320,pc:215,fx:190,rec:350}[t.id]||265);ttl.classList.remove('wave');void ttl.offsetWidth;ttl.classList.add('wave')}
  var fields=t.f.map(function(f){return'<div'+(f[2]==='full'||t.f.length%2&&f===t.f[t.f.length-1]?' class="full"':'')+'><label for="'+f[0]+'">'+f[1]+'</label><input id="'+f[0]+'" type="number" step="any" inputmode="decimal" placeholder="0"></div>'}).join('');
  var sel=t.sel?'<div class="full"><label for="fd">Direction</label><select id="fd"><option value="usd">USD → PKR</option><option value="pkr">PKR → USD</option></select></div>':'';
- pn.innerHTML='<div class="tp" style="--c1:'+t.c[0]+';--c2:'+t.c[1]+'"><div class="card tp-in"><div class="tp-h"><span class="ti">'+t.ic+'</span><div><h2>'+t.n+'</h2><p class="note">'+t.d+'</p></div></div><div class="tp-f">'+sel+fields+'</div><div class="btns"><button class="btn p" type="button" data-a="ex">Try an example</button><button class="btn" type="button" data-a="rs">Reset</button></div></div>'+
- '<div class="tp-out" id="tout" aria-live="polite"><small class="cap">Result</small><div class="tbig" id="tbig">–</div><div class="tsub" id="tsub"></div><div class="meter" id="tmeter"><i></i></div><div class="tcells" id="tcells"></div><p class="tnote" id="tnote"></p></div></div>';
+ pn.innerHTML='<div class="tp" style="--c1:'+t.c[0]+';--c2:'+t.c[1]+'"><div class="card tp-in"><div class="tp-h"><span class="ti">'+t.ic+'</span><div><h2>'+t.n+'</h2><p class="note">'+t.d+'</p></div></div><div class="tp-f">'+(t.coin?'<div class="full"><label for="fc">Coin symbol (optional): live price and research</label><input id="fc" type="text" list="coinlist" placeholder="e.g. SOL, DOGE" autocomplete="off" autocapitalize="characters" spellcheck="false"><datalist id="coinlist"></datalist></div>':'')+sel+fields+'</div><div class="btns"><button class="btn p" type="button" data-a="ex">Try an example</button><button class="btn" type="button" data-a="rs">Reset</button></div></div>'+
+ '<div class="tp-out" id="tout" aria-live="polite"><small class="cap">Result</small><div class="tbig" id="tbig">–</div><div class="tsub" id="tsub"></div><div class="meter" id="tmeter"><i></i></div><div class="tcells" id="tcells"></div><p class="tnote" id="tnote"></p></div></div>'+(t.coin?'<div class="card rx" id="trs"></div>':'');if(t.coin)fillList();
  pn.onclick=function(e){var a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='ex'){t.ex.forEach(function(v,k){var el=$('#'+t.f[k][0]);if(el)el.value=v||''})}else{t.f.forEach(function(f){$('#'+f[0]).value=''})}calc()};
  pn.oninput=pn.onchange=function(e){if(e.target.id==='fd')dir=e.target.value;calc()};
+ if(t.coin){KL={};DEx.lazy&&DEx.lazy()}
  history.replaceState(null,'','#'+t.id);
  if(t.id==='fx'){var r0=DEx.rate&&DEx.rate();if(r0)rate=r0;DEx.getRate&&DEx.getRate().then(function(r){rate=r;calc()}).catch(function(){})}
  calc();
  if(scroll){var y=pn.getBoundingClientRect().top+scrollY-80;if(y>scrollY+40||y<scrollY-40)scrollTo({top:y,behavior:'smooth'})}}
 
-function calc(){var t=cur,v=t.f.map(function(f){var el=$('#'+f[0]);return el&&el.value!==''?+el.value:0}),r=t.run(v,{rate:rate,dir:dir}),out=$('#tout'),big=$('#tbig');if(!out)return;
+function calc(){var t=cur,v=t.f.map(function(f){var el=$('#'+f[0]);return el&&el.value!==''?+el.value:0}),r=t.run(v,{rate:rate,dir:dir,coin:curCoin()}),out=$('#tout'),big=$('#tbig');if(!out)return;
  cancelAnimationFrame(raf);
- if(r.hint){out.classList.remove('pos','neg');big.textContent='–';$('#tsub').textContent='';$('#tcells').innerHTML='';$('#tmeter').classList.remove('show');$('#tnote').textContent=r.hint;state=0;prevN=0;return}
+ if(r.hint){out.classList.remove('pos','neg');big.textContent='–';$('#tsub').textContent='';$('#tcells').innerHTML='';$('#tmeter').classList.remove('show');$('#tnote').textContent=r.hint;state=0;prevN=0;lastR=null;renderRx();return}
  var ns=r.s||0;out.classList.toggle('pos',ns>0);out.classList.toggle('neg',ns<0);
  if(ns!==state){big.classList.remove('flip');void big.offsetWidth;big.classList.add('flip');state=ns}
  if(r.t!=null){big.textContent=r.t;prevN=0}else{var from=prevN,to=r.n,t0=performance.now();prevN=to;(function s(tt){var p=Math.min(1,(tt-t0)/500),e=1-Math.pow(1-p,3);big.textContent=r.fmt(from+(to-from)*e);if(p<1)raf=requestAnimationFrame(s)})(t0)}
  $('#tsub').textContent=r.sub||'';
  var mt=$('#tmeter'),mi=mt.firstChild;if(r.m==null)mt.classList.remove('show');else{mt.classList.add('show');var w=Math.abs(r.m)/2;mi.style.width=w+'%';mi.style.left=(r.m>=0?50:50-w)+'%'}
- $('#tcells').innerHTML=r.cells.map(function(c){return'<div><small class="cap">'+c[0]+'</small><b>'+c[1]+'</b></div>'}).join('');$('#tnote').textContent=r.note||''}
+ $('#tcells').innerHTML=r.cells.map(function(c){return'<div><small class="cap">'+c[0]+'</small><b>'+c[1]+'</b></div>'}).join('');$('#tnote').textContent=r.note||'';lastR=r;renderRx()}
 
+DEx.sub&&DEx.sub(function(){if(!cur||!cur.coin)return;var dl=$('#coinlist');if(dl&&!dl.children.length)fillList();var n=Date.now();if(n-lastTick<1500)return;lastTick=n;if(curCoin())calc()});
 pick((location.hash||'').slice(1)||'pl',false);
 })();
 </script></body></html>
